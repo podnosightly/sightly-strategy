@@ -1,7 +1,7 @@
 ---
 name: sightly-rfp-orchestrator
 description: >-
-  UPDATED 14 December 2026 (culture-desk v2.2.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in Google Drive. Points every knowledge-base reference at the
+  UPDATED 14 December 2026 (culture-desk v2.3.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in Google Drive. Points every knowledge-base reference at the
   Culture Desk V4 files, keeps the 9-step workflow and the seven execution guards, runs brief intake
   itself at Step 1, and sends Step 9 to sightly-selfservice-deck-builder, or to sightly-deck-build
   where that skill is installed. If you see more than one sightly-rfp-orchestrator, this is the
