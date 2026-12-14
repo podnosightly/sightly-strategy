@@ -67,6 +67,15 @@ TOTAL,,,,,,,,,150000.00,,,,
 
 (Empty trailing cells are fine. The point is a one-glance dollar total for the plan.)
 
+### Line IDs (internal)
+
+Give every line a stable line ID (`L01`, `L02`, …) when it is first built, so the internal pricing doc (`sightly-rate-recommender` Step 6) can match its rows to the plan.
+
+- **IDs stay out of the CSV.** The 14 columns are the client-facing format and don't change. Record the IDs in a table after the narrative in the summary file, or on an internal tab of an internal working sheet, never in the client file. The `TOTAL` row has no ID.
+- **The table's columns:** `LINE ID, NETWORK, PLACEMENT, TARGET, GEO OR PHASE, START DATE, END DATE`. Each row must be distinct. Where lines are split by geo or flight phase, make the split visible in the CSV too (FEATURES or the flight dates) so the rows can be told apart.
+- **An ID never changes or gets reused.** In a new version, a line with the same network, placement, target and geo or phase keeps its ID, even if budget, rate or dates change. A new line takes the next unused number. List a removed line's ID as removed.
+- **Carry IDs across versions.** Before building v2 or later, read the previous summary from the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive, and upload each new summary there.
+
 ## The workflow
 
 ### Step A — Feasibility check (always first)
@@ -240,7 +249,7 @@ If anything is missing, look for it in the brief, the email thread, the project 
 Produce two files in the user's outputs folder:
 
 1. **`<client>-media-plan-v<N>.csv`** — the canonical 14-column structure, one row per line item.
-2. **`<client>-media-plan-v<N>-summary.md`** — the narrative summary.
+2. **`<client>-media-plan-v<N>-summary.md`** — the narrative summary, followed by the line ID table. Internal.
 
 Internal checks stay internal: feasibility flags, margin notes and red-cell markup go in the summary or a separate internal tab, never in the client file.
 

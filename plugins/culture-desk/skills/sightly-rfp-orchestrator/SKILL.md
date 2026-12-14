@@ -1,7 +1,7 @@
 ---
 name: sightly-rfp-orchestrator
 description: >-
-  UPDATED 14 December 2026 (culture-desk v2.2.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in Google Drive. Points every knowledge-base reference at the
+  UPDATED 14 December 2026 (culture-desk v2.3.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in Google Drive. Points every knowledge-base reference at the
   Culture Desk V4 files, keeps the 9-step workflow and the seven execution guards, runs brief intake
   itself at Step 1, and sends Step 9 to sightly-selfservice-deck-builder, or to sightly-deck-build
   where that skill is installed. If you see more than one sightly-rfp-orchestrator, this is the
@@ -114,7 +114,7 @@ When a register entry is later overturned by the strategist, record the resoluti
 - **After saving,** give the Drive link.
 - **If Drive or Google Docs isn't connected,** ask the strategist to connect it. Until then, deliver the files in the chat.
 
-Record each pull's findings in the CONFIRMED file or the register, with the Drive file named as the source. File final client decks and media plans where they go today.
+Record each pull's findings in the CONFIRMED file or the register, with the Drive file named as the source. File final client decks and media plans where they go today. The pricing doc is the one engagement file kept elsewhere: the campaign's `1. Prep ▸ INTERNAL` folder (`sightly-rate-recommender` Step 6).
 
 ## The 9 steps and their skills
 
@@ -131,7 +131,7 @@ Still nine. Step 3 has two halves because acquiring Brand Mentality data and int
 4. **Narrative arc** → `sightly-insights-to-action`. Recommends a deck type and an arc, each with its reason; the strategist picks (`13_When_Asked_to_Build.md` › Decks and proposal copy). Produces the chosen arc and narrative skeleton.
 5. **Personas** → `sightly-audience-architecture-builder`, then `sightly-persona-overlap-analyzer` **after a real Persona Builder run**. Produces distinct, de-duplicated personas: a name and a complete description by default, with platform targeting when the strategist asks for it (`07_Persona_Standards.md`; invoking `sightly-audience-architecture-builder` for targeting is that ask).
 6. **Platform & format roles** → `sightly-platform-role-planner`. Produces the justified platform lineup that feeds the plan.
-7. **Media plan** → `sightly-rate-recommender` first (confirm rates), then `sightly-media-plan-builder`. Produces the Sightly Standard media plan with feasibility.
+7. **Media plan** → `sightly-rate-recommender` first (confirm rates), then `sightly-media-plan-builder`, then `sightly-rate-recommender` again for its Step 6, the internal pricing doc. Produces the Sightly Standard media plan with feasibility, then the pricing doc. The pricing doc runs last, after the strategist confirms the plan and it is in `2. Proposal` (filed by the strategist or `rfp-proposal-drive-filer`). If Step 8 or 9 changes a plan line, update the same pricing sheet.
 8. **Timing, geo & feasibility** → `sightly-media-plan-builder` (pressure-test). Produces a green-lit plan with no blocking issues.
 9. **Deck, QA & handoff** → `sightly-selfservice-deck-builder` (its built-in five-slide layout as the core of a self-service proposal, or the arc chosen at Step 4 passed to it as the strategist's structure); where the personal skill `sightly-deck-build` is installed, it runs the full deck build instead. Then `sightly-brand-voice` + `sightly-visual-brand` for on-brand enforcement, then `sightly-qa-gate`, which by default runs the quick check before handover in `13_When_Asked_to_Build.md` › The check before handing it over and runs its full gates when the strategist asks for them. When `sightly-deck-build` built the deck, it has already run its own QC, so skip the separate `sightly-qa-gate` pass. For the seller handoff email, use `sightly-strategy-email` (or the strategist's personal email skill where one is installed; `sightly-deck-build` drafts its own). Produces the client-ready deliverable with a handover note of two or three lines.
 
@@ -186,7 +186,7 @@ End by asking the strategist to confirm the intake and answer the questions befo
   **The failure mode to watch for in yourself:** deciding that some other source is "actually a stronger foundation" than the Mentality data and proceeding without it. That may even be true — and it is still a decision for the strategist, made explicitly, not a rationalization for resuming a paused workflow.
 - **Step 3b ingestion gate.** External reports and data pulls get a claim check before their findings are treated as established. Carry any hedge the source applied; a conditional risk is not a retrospective finding.
 - **Step 5 handoff.** Persona overlap needs a real Persona Builder run; if only proposed interests exist, stay in `sightly-audience-architecture-builder` and note the run is pending.
-- **Step 7 order.** Rates (`sightly-rate-recommender`) are confirmed before the plan (`sightly-media-plan-builder`) is built.
+- **Step 7 order.** Rates (`sightly-rate-recommender`) are confirmed before the plan (`sightly-media-plan-builder`) is built. The pricing doc (`sightly-rate-recommender` Step 6) runs last, once the plan is in `2. Proposal`. Step 7 is complete when the pricing doc exists. It is internal and never linked from a client-facing file.
 - **Client-facing copy gate — applies at every step, not only Step 9.** No interpretive claim ships in client-facing copy without a verification pass via `sightly-claim-integrity`. Copy gets written on many turns; we run the check before handover once. A claim entering at Step 3 is structural in five places by Step 9, and removing it then means rework, which creates pressure to keep it. Check at the point of writing.
 - **Audit-to-persuasion gate.** If a session has produced an audit or a correction and now moves to writing client-facing copy, re-read that audit before approving output. Audit posture hunts for reasons to distrust a claim; writing posture hunts for reasons to assert one. The skepticism does not transfer on its own.
 - **Step 9 gate.** Before sales handoff, run the quick check in `13_When_Asked_to_Build.md` › The check before handing it over: fix what a client would notice, and tell the strategist in two or three lines what changed or needs their decision. When the strategist asks for `sightly-qa-gate`'s full gates, hold the handoff on any open finding until the strategist resolves it.
