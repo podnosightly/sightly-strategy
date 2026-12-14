@@ -149,7 +149,7 @@ Requires the Google Drive and Google Sheets connectors. If either isn't connecte
 **Baseline platform cost.** Take each line's cost from one of these two places, in this order:
 
 1. **The deal's rate card,** where it states platform cost.
-2. **Delivered platform cost from a comparable campaign:** TargetView net cost, or billed × (1 − Reporting Margin) from the billing lines. Divide by delivered units to get the cost in the line's rate type. Record the campaign and its date range.
+2. **Delivered platform cost from a comparable campaign:** billed × (1 − Reporting Margin) from the billing lines. Divide by delivered units to get the cost in the line's rate type. Record the campaign and its date range.
 
 Use nothing else. The rate library (its `net_rate` column included), prior plans, external benchmarks and this plan's own billing rates are not cost sources. The cost must match the line's platform, format, rate type and currency. Reporting Margin in source 2 is recorded on a delivered billing line; a planned or assumed margin never produces a cost.
 
