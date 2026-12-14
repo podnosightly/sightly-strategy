@@ -48,7 +48,7 @@ Every gate carries a short **claim ledger** so the strategist knows what kind of
 
 **Flag before you deliver.** Budget feasibility, geo spread, flight timing, platform minimums, scope mismatches (for example a brief that names two brands but supplies data for one), and strategic flaws all get surfaced up front, not buried at the end.
 
-**Re-read your own findings before you start persuading.** The moment this skill switches from analyzing data to writing narrative, stop and re-read every flag, caveat and exclusion the session has already produced, then restate them. Findings do not survive a change of register on their own: a confound written into an audit file twenty minutes ago will not be remembered by the paragraph that wants the number. Before any narrative or slide copy is written, state the project's do-not-use list explicitly, read from the file if one exists rather than from memory of the conversation.
+**Re-read your own findings before you start persuading.** The moment this skill switches from analyzing data to writing narrative, stop and re-read every flag, caveat and exclusion the session has already produced, then restate them. Findings do not survive a change of register on their own: a confound written into an audit file twenty minutes ago will not be remembered by the paragraph that wants the number. Before any narrative or slide copy is written, state the brand's do-not-use list explicitly, read from the file if one exists rather than from memory of the conversation.
 
 ---
 
@@ -94,7 +94,7 @@ Flag any gaps honestly: missing case studies (do not invent them), rates to conf
 
 ---
 
-**Keep the lock file from Phase 1 (required).** Create `<brand>_insights_to_action_CONFIRMED.md` when the strategist signs off Phase 1, and add each phase's confirmed output at its sign-off. When a Claude project is attached, save it to the project (and update it there) so later sessions find it; otherwise keep it in the outputs folder. By the end of Phase 3 it holds the positioning tension, the exact cluster/persona count with each one's name and motivation, the priority moments, and the chosen argument. This file is the single source of truth that `sightly-selfservice-deck-builder` reads and QAs every slide against, so the deck build cannot start until it exists. Show it to the strategist and get a yes before any build reads from it.
+**Keep the lock file from Phase 1 (required).** Create `<brand>_insights_to_action_CONFIRMED.md` when the strategist signs off Phase 1, and add each phase's confirmed output at its sign-off. Keep it as a Google Doc in the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive (folder ID 1U-SknLBVVvIoFe8UVrw7Txur1EgqspJr): create it from `text/plain` so the markdown stays as typed, and edit that same Doc at each sign-off. Before Phase 1, search the subfolder for an existing lock file and register and read them. Never save the lock file to the Claude project. If Drive or Google Docs isn't connected, ask the strategist to connect it, and deliver the file in the chat until then. By the end of Phase 3 it holds the positioning tension, the exact cluster/persona count with each one's name and motivation, the priority moments, and the chosen argument. This file is the single source of truth that `sightly-selfservice-deck-builder` reads and QAs every slide against, so the deck build cannot start until it exists. Show it to the strategist and get a yes before any build reads from it.
 
 ## Handoff — Slide Template Adaptation
 

@@ -135,7 +135,7 @@ be named as third-party verification integrations that Sightly works alongside. 
 as competitors. Never name white-label partners (Rule 2). IRIS.TV and Spectrum Reach are the only
 nameable CTV partners, always under the Sightly / Brand Mentality Premium CTV umbrella (Rule 3). Never mention GARM.
 
-No invented proof points, rates or benchmarks; check every stat against the project's do-not-use
+No invented proof points, rates or benchmarks; check every stat against the brand's do-not-use
 register and the do-not-use list in `08_Proof_Points_and_Battle_Cards.md`, and keep any hedge the
 source applied. Match each claim to the real platform mechanism (for example, a programmatic housing
 buy is governed by Google's HEC restricted-targeting policy on DV360, not Meta's "Special Ad

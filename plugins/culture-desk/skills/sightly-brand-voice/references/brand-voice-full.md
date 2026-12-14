@@ -134,7 +134,7 @@ Use these constructions when they fit naturally. Do not overuse.
 
 ## Proof Points (Sales-Ready, Citable)
 
-**Check each against the project's do-not-use register before use.** Nothing on this list is
+**Check each against the brand's do-not-use register (in its Drive folder) before use.** Nothing on this list is
 drop-in ready. The current set and the do-not-use list are in `08_Proof_Points_and_Battle_Cards.md`; follow `08` where this list differs.
 
 - **2X search intent, 3X purchase intent** — MAGNA x Sightly Media Trials Research Study

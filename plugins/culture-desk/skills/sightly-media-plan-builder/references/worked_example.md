@@ -28,9 +28,9 @@ Two end-to-end examples showing how the math, allocation, and CSV structure come
 ### Step A — Feasibility check
 
 Monthly budget per platform against the **gross** monthly minimum:
-- YouTube: $20,000 a month vs. $3,500 ✓
+- YouTube: $25,000 a month vs. $3,500 ✓
 - Meta: $15,000 a month vs. $5,000 ✓
-- DV360 (Programmatic Display, including the moments reserve): $15,000 a month vs. $3,500 ✓
+- DV360 (Programmatic Display): $10,000 a month vs. $3,500 ✓
 
 All platforms clear their gross monthly minimums. Every line also clears the $100-a-day line floor: we run the smallest line, the $12,000 bumper, at about $130 a day over the 92 days from 1 June to 31 August. No flags.
 
@@ -38,33 +38,31 @@ All platforms clear their gross monthly minimums. Every line also clears the $10
 
 The skill proposes an allocation with rationale, the strategist confirms. Flight totals for this brief:
 
-- Burned-Out Knowledge Worker (primary, conversion-proximate): $60,000 (40%)
+- Burned-Out Knowledge Worker (primary, conversion-proximate): $75,000 (50%)
 - Sleep-Curious Parent (secondary): $45,000 (30%)
 - Wellness Adjacent Gen Z (tertiary): $30,000 (20%)
-- Moments reserve: $15,000 (10%)
 
-Rationale (goes in narrative summary): Burned-Out Knowledge Worker is closest to conversion intent and gets the largest share to reflect funnel proximity. Sleep-Curious Parent carries the broadest reach opportunity and warrants more than the tertiary. Wellness Adjacent Gen Z is a longer-horizon culture play. We hold the moments reserve for Anticipation Board triggers around sleep and wellness conversations (mid-summer heatwave coverage is on the board).
+Rationale (goes in narrative summary): Burned-Out Knowledge Worker is closest to conversion intent and gets the largest share to reflect funnel proximity. Sleep-Curious Parent carries the broadest reach opportunity and warrants more than the tertiary. Wellness Adjacent Gen Z is a longer-horizon culture play. When an Anticipation Board flags a sleep or wellness spike (mid-summer heatwave coverage is on the board), SmartLists update and the live lines follow the new targeting.
 
 ### Step C — Line items (CSV preview)
 
-Note the formatting conventions: BILLING CPU holds the pricing unit, CPU holds the rate, no dollar signs in CPU or BUDGET, view rate as decimal, Reserve as its own PLACEMENT TYPE at the bottom, TOTAL row at the end summing only BUDGET. The lines sum to the $150,000 budget, and each persona's lines sum to its allocation.
+Note the formatting conventions: BILLING CPU holds the pricing unit, CPU holds the rate, no dollar signs in CPU or BUDGET, view rate as decimal, TOTAL row at the end summing only BUDGET. The lines sum to the $150,000 budget, and each persona's lines sum to its allocation.
 
 ```
 PLACEMENT TYPE,NETWORK,PLACEMENT,TARGET,FEATURES,START DATE,END DATE,BILLING CPU,CPU,BUDGET,ESTIMATED IMPRESSIONS,ESTIMATED VIEWS,ESTIMATED VIEW RATE,NOTES
-Video,YouTube,In-Stream Skippable,Burned-Out Knowledge Worker,Custom Intent + Affinity overlay,2026-06-01,2026-08-31,CPV,0.04,48000.00,4444444,1200000,0.27,Primary persona. View rate supplied by strategist.
+Video,YouTube,In-Stream Skippable,Burned-Out Knowledge Worker,Custom Intent + Affinity overlay,2026-06-01,2026-08-31,CPV,0.04,63000.00,5833333,1575000,0.27,Primary persona. View rate supplied by strategist.
 Video,YouTube,Bumper,Burned-Out Knowledge Worker,Frequency cap 3/wk per user,2026-06-01,2026-08-31,CPM,5.50,12000.00,2181818,,,No default view rate for bumpers.
 Video,Meta,Feed Video,Sleep-Curious Parent,Lookalike + interest stack; Feed only,2026-06-01,2026-08-31,CPM,9.00,30000.00,3333333,666667,0.20,Secondary persona. View rate supplied by strategist.
 Social,Meta,Carousel,Sleep-Curious Parent,Product carousel; standard creative,2026-06-01,2026-08-31,CPC,1.20,15000.00,,,,Click-driven buy; impressions not estimated.
 Display,DV360,Programmatic Display,Wellness Adjacent Gen Z,Contextual + SmartList: wellness publishers,2026-06-01,2026-08-31,CPM,4.50,30000.00,6666667,,,Tertiary persona; contextual display for efficient reach.
-Reserve,DV360,Moments Reserve — Programmatic Display,All personas,Anticipation Board triggers (heatwave / sleep / wellness),2026-06-01,2026-08-31,CPM,4.50,15000.00,3333333,,,Activated reactively; creative variants required by 2026-05-25 (assumed date).
 TOTAL,,,,,,,,,150000.00,,,,
 ```
 
 ### Math walkthroughs (verifiable)
 
-- YouTube In-Stream Skippable, $48,000 at $0.04 CPV:
-  - Views = $48,000 / $0.04 = **1,200,000 views**
-  - Impressions = 1,200,000 / 0.27 = **4,444,444 impressions**
+- YouTube In-Stream Skippable, $63,000 at $0.04 CPV:
+  - Views = $63,000 / $0.04 = **1,575,000 views**
+  - Impressions = 1,575,000 / 0.27 = **5,833,333 impressions**
 - YouTube Bumper, $12,000 at $5.50 CPM:
   - Impressions = ($12,000 / $5.50) × 1000 = **2,181,818 impressions**
   - Bumpers carry no default view rate; leave VIEWS and VIEW RATE blank.
@@ -74,9 +72,7 @@ TOTAL,,,,,,,,,150000.00,,,,
 - Meta Carousel CPC: impressions blank, NOTES explains.
 - DV360 Display, $30,000 at $4.50 CPM:
   - Impressions = ($30,000 / $4.50) × 1000 = **6,666,667 impressions**
-- Moments reserve, $15,000 at $4.50 CPM:
-  - Impressions = ($15,000 / $4.50) × 1000 = **3,333,333 impressions**
-- Budget check: 48,000 + 12,000 + 30,000 + 15,000 + 30,000 + 15,000 = **150,000**.
+- Budget check: 63,000 + 12,000 + 30,000 + 15,000 + 30,000 = **150,000**.
 
 ### Step D — Pressure-test callouts
 
@@ -87,7 +83,7 @@ TOTAL,,,,,,,,,150000.00,,,,
 
 ### Narrative summary (output alongside CSV)
 
-> 92-day, $150,000 plan against three personas, anchored on YouTube + Meta with DV360 display rounding out reach. Burned-Out Knowledge Worker gets 40% as the conversion-proximate audience; secondary and tertiary scale down by funnel role. We hold a 10% moments reserve in DV360 to activate against the Anticipation Board's mid-summer sleep and wellness conversations.
+> 92-day, $150,000 plan against three personas, anchored on YouTube + Meta with DV360 display rounding out reach. Burned-Out Knowledge Worker gets 50% as the conversion-proximate audience; secondary and tertiary scale down by funnel role. When the Anticipation Board flags a mid-summer sleep or wellness conversation, we update SmartLists and the live lines follow the new targeting.
 >
 > All platforms clear their gross monthly minimums. No feasibility flags.
 >
@@ -119,7 +115,7 @@ The brief is testing TikTok over 30 days. No learning-period length is documente
 
 ### Step B — Persona allocation
 
-Single persona, so 100% goes to Gen Z Snack Seeker. No moments reserve unless Brand Mentality data supports it (the brief doesn't reference any).
+Single persona, so 100% goes to Gen Z Snack Seeker.
 
 ### Step C — Line items
 

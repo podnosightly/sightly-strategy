@@ -2,7 +2,7 @@
 name: sightly-claim-integrity
 description: >-
   Tests whether individual claims hold before they enter a deliverable, using falsification,
-  provenance and sufficiency checks, and maintains a per-project do-not-use register. Default mode
+  provenance and sufficiency checks, and maintains a per-brand do-not-use register. Default mode
   spawns a clean-context verification subagent, because a checker with no conversational history
   cannot drift. Use when metabolizing someone else's data pull or report, at each Insights-to-Action
   phase gate, before any interpretive claim enters client-facing copy, when a session has produced
@@ -32,7 +32,7 @@ So: **before any client-facing copy ships, spawn a verification agent.** Not onc
 
 Hand it three things and nothing else:
 
-1. The project's do-not-use register
+1. The brand's do-not-use register
 2. The claim ledger, if one exists
 3. The draft copy
 
@@ -164,7 +164,9 @@ Where a claim depends on a judgment input, say so. A frequency calculation built
 
 A finding recorded in a document does not constrain anything. Findings sit in files; rules block output. Converting one into the other is the whole point.
 
-Every project keeps `active-<brand>-do-not-use-register.md` alongside its working files. When a Claude project is attached, save it to the project (and update it there) so later sessions find it; otherwise keep it in the outputs folder. When a claim is disqualified it goes in with three fields:
+Every brand keeps `active-<brand>-do-not-use-register.md` in its subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive (folder ID 1U-SknLBVVvIoFe8UVrw7Txur1EgqspJr). Keep the register, and the claim ledger, as one Google Doc each: create it from `text/plain` so the markdown stays as typed, and edit that same Doc from then on. Search the subfolder and read both before checking. Never save either to the Claude project. If Drive or Google Docs isn't connected, ask the strategist to connect it, and deliver the files in the chat until then.
+
+When a claim is disqualified it goes in with three fields:
 
 1. The claim or figure, verbatim
 2. Why it is disqualified

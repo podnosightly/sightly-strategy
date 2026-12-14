@@ -46,7 +46,7 @@ Rates in the library are **`billing_rate`** — billing (gross). Label everythin
 
 ## Inputs you need before you start
 
-Collect these from the brief, the conversation and the project. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
+Collect these from the brief, the conversation, the project knowledge base and the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
 
 - **Tactics** — the channel + format + rate_type for each line the plan will include (e.g., "YouTube VRC Efficient Reach, Multi-Format, CPV"; "TikTok Spark Ads, CPM"). This is the list you'll walk through.
 - **Agency** — so you can pull the `BY_AGENCY_TACTIC` cut. If none, say so and skip that cut.
@@ -114,7 +114,7 @@ If the strategist asks for a recommendation on a specific line, give one with re
 
 ### Step 4 — Assemble the confirmed rate card
 
-Once every tactic has a confirmed rate, produce a compact rate card the media plan builder can consume directly. Save it to the outputs folder as `<client>-confirmed-rates.csv` with these columns:
+Once every tactic has a confirmed rate, produce a compact rate card the media plan builder can consume directly. Save it to the outputs folder as `<client>-confirmed-rates.csv` with these columns (and upload a copy to the brand's Drive folder, never to the Claude project):
 
 ```
 NETWORK, PLACEMENT, RATE TYPE, CONFIRMED RATE, ANCHOR CUT, SAMPLE SIZE, NOTES

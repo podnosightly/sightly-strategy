@@ -51,19 +51,9 @@ Column meanings — internalize these before building:
 
 Additional fields that may belong as columns or in NOTES depending on plan complexity: **Site Served**, **IAS Blocking**, **Device** (default to "All Devices" unless device-level breakouts are part of the strategy). When unsure, put them in NOTES.
 
-### Moments reserve representation
+### No moments reserve
 
-**Only when the confirmed strategy calls for a reserve.** If the reactive component runs through a single consolidated auto-optimizing buy, there is no separate reserve line — see the precedence note in Step B.
-
-When a moments reserve is part of the plan (Brand Mentality data is available and the campaign has a reactive component), include it as its own line items at the bottom of the CSV — do not bury it inside a regular persona line. Use:
-
-- **PLACEMENT TYPE**: `Reserve`
-- **NETWORK**: the platform the reserve will activate on (e.g., `DV360`, `Meta`, `YouTube`).
-- **PLACEMENT**: `Moments Reserve — <NETWORK label>` (e.g., `Moments Reserve — Programmatic Display`).
-- **TARGET**: `All personas` or the specific persona the reserve is associated with.
-- **NOTES**: spell out the trigger criteria (which Anticipation Board moments) and the activation dependency (creative variants needed by X date).
-
-This keeps the reserve visible to the strategist as a discrete budget bucket and makes it easy to drop or resize without unwinding the rest of the plan.
+Never put a moments reserve or reactive reserve budget in a plan: no reserve line, held-back percentage or unallocated bucket for moments (`06_Media_Planning_Principles.md` › Allocating by persona). Every dollar sits in a working line. Reactive activation runs inside those lines: when an Anticipation Board flags a spike, SmartLists update and the live lines follow the new targeting. If a template, confirmed strategy or earlier plan includes a reserve, take it out, move the budget into the working lines and tell the strategist. YouTube reservation buys (Masthead, Select, YouTube TV) are a buying method for guaranteed inventory and stay available.
 
 ### Totals row
 
@@ -99,7 +89,7 @@ If the deal runs through MX (Horizon), Active or Agyle, apply the deal mechanics
 
 ### Step B — Persona-level budget allocation
 
-**The confirmed strategy sets the plan's structure, and it overrides this skill's defaults.** Before allocating anything, check the confirmed strategy (the `<brand>_insights_to_action_CONFIRMED.md` file, or the strategist's locked direction). If it specifies a single consolidated, auto-optimizing buy — one line that optimizes across inventory itself, with the personas rolling up inside it — then that is the plan: one fluid line per budget scenario, with no per-persona line items, no moments reserve, and no separate always-on line for a broad or catch-all audience. Do not split by persona, add a reserve, or add a catch-all line unless the brief or the confirmed strategy asks for it. The per-persona allocation below is the default only when the strategy leaves the structure open.
+**The confirmed strategy sets the plan's structure, and it overrides this skill's defaults.** Before allocating anything, check the confirmed strategy (the `<brand>_insights_to_action_CONFIRMED.md` file in the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive, or the strategist's locked direction). If it specifies a single consolidated, auto-optimizing buy — one line that optimizes across inventory itself, with the personas rolling up inside it — then that is the plan: one fluid line per budget scenario, with no per-persona line items and no separate always-on line for a broad or catch-all audience. Do not split by persona or add a catch-all line unless the brief or the confirmed strategy asks for it. The per-persona allocation below is the default only when the strategy leaves the structure open.
 
 Read the persona list from the brief or from Step 5 of the RFP Workflow. The skill does **not** prescribe a default split — every campaign is different and the strategist owns the allocation decision.
 
@@ -110,7 +100,6 @@ If the strategist asks you to propose: propose a specific split with the rationa
 If the strategist provides an allocation: honor it. Push back once only if it violates one of these guardrails:
 
 - The **primary persona** — the one most aligned to the core business objective — should receive the largest share. If the strategist has the primary persona getting less than another persona, ask once whether that's intentional.
-- A **moments reserve** is a discrete line only when the confirmed strategy calls for one. When the reactive component runs through a single consolidated auto-optimizing buy, the package leans into the moment itself and there is no reserve line (see the precedence note above). Where a reserve does apply, it fits a campaign with Brand Mentality data and a reactive cultural component; if neither applies, omit it.
 - **Equal splits are a red flag.** If every persona ends up with the same allocation, surface this concern explicitly. Either the personas are not actually differentiated (a persona-development problem) or the allocation reflects default thinking. Do not silently ship an equal split — ask once.
 
 Document the allocation in the narrative summary with the *why*, not just the *what*.
@@ -244,7 +233,7 @@ Before building anything, confirm you have:
 - **Rates** — a billing rate for every line, from the rate hierarchy: the deal's rate card, delivered rates from a comparable campaign, prior Sightly plans and the rate library (via `sightly-rate-recommender`, labeled as a baseline), then a cited external benchmark labeled as a comparison (Rule 17; `06_Media_Planning_Principles.md` › Where rates come from). The strategist confirms every rate. Never invent one.
 - **Brand Mentality data** — Anticipation Board moments, SmartLists, BAV quadrant — if available.
 
-If anything is missing, look for it in the brief, the email thread and the project before asking. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
+If anything is missing, look for it in the brief, the email thread, the project knowledge base and the brand's Drive folder before asking. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
 
 ## Output
 

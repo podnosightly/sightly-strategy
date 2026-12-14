@@ -33,7 +33,7 @@ Inputs: the deck copy, the media plan, the persona framing, and the client-facin
 
 ## Before the gates — read the do-not-use register
 
-**Find the project's do-not-use register (`active-<brand>-do-not-use-register.md`, in the project or the outputs folder) and read it before running a single gate.** Ask for it only if you can't find it. State what it contains, by item. If there isn't one, say so explicitly and treat every figure in the deliverable as unverified for Gate 2 — an absent register does not mean nothing was ruled out.
+**Find the brand's do-not-use register (`active-<brand>-do-not-use-register.md`, in the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive, or in the chat) and read it before running a single gate.** Ask for it only if you can't find it. State what it contains, by item. If there isn't one, say so explicitly and treat every figure in the deliverable as unverified for Gate 2 — an absent register does not mean nothing was ruled out.
 
 Anything a session already flagged is a **prohibition, not context**. A figure ruled out in an audit does not become usable because the session has since moved on to persuasive writing. That switch from auditing to selling is the most common point of failure, and it is why this lookup runs first rather than inside a gate.
 

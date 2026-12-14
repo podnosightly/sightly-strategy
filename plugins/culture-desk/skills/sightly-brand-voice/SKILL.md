@@ -146,7 +146,7 @@ reference file (e.g. 2X search intent / 3X purchase intent — MAGNA study; Goog
 with Non-Public API Access; 200K+ news and publisher sources). Never invent a proof point or a number that is not in
 `08_Proof_Points_and_Battle_Cards.md` or the reference.
 
-**No proof point is drop-in ready.** Check each against the project's do-not-use register before
+**No proof point is drop-in ready.** Check each against the brand's do-not-use register (in its Drive folder) before
 use. Some have been retired and some are disputed. The current set and the do-not-use list are in
 `08_Proof_Points_and_Battle_Cards.md`; where the reference file differs, follow `08`. `08` lists the SmartLists "+20% engagement lift" as usable, with its source recorded only as earlier knowledge-base versions. The CA Lottery "Set
 for Life" brand lift is on the do-not-use list (below-average results, marked confidential). The YouTube data multiple is settled at 400x (Sightly Overview, August 2026

@@ -1,12 +1,12 @@
 ---
 name: sightly-rfp-orchestrator
 description: >-
-  UPDATED 19 November 2026 (culture-desk v2.1.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in the project. Points every knowledge-base reference at the
+  UPDATED 14 December 2026 (culture-desk v2.2.0). Researches the brief before asking, asks one decision at a time, and keeps the register and lock file in Google Drive. Points every knowledge-base reference at the
   Culture Desk V4 files, keeps the 9-step workflow and the seven execution guards, runs brief intake
   itself at Step 1, and sends Step 9 to sightly-selfservice-deck-builder, or to sightly-deck-build
   where that skill is installed. If you see more than one sightly-rfp-orchestrator, this is the
   newest. Guides a strategist through the 9-step Sightly RFP workflow, routing to the right skill at
-  each step and confirming before advancing. Carries the project's do-not-use register as standing
+  each step and confirming before advancing. Carries the brand's do-not-use register as standing
   state, restates it at each handoff, and requires a claim check on every piece of client-facing
   copy. Triggers on "start an RFP", "walk me through the RFP workflow", "what's next on this RFP",
   "where are we on this RFP", "intake this brief", "what's missing from this brief", "structure this brief", or a
@@ -97,7 +97,7 @@ Gaps in the brief or the working state get filled by asking or by flagging, neve
 
 Three things persist across every step and get restated at each handoff, in one or two lines. Not a recap of the whole workflow — just the constraints the next step could violate.
 
-**1. The do-not-use register.** Created empty at Step 1 as `active-<brand>-do-not-use-register.md` (saved to the project when one is attached, otherwise the outputs folder), and given its first entries at Step 3a from the Agent's known limits. Every disqualified figure or claim goes in with the reason and the replacement. **Restate any register entry relevant to the step being handed off.** A finding recorded three steps ago does not constrain the current step unless it is carried forward, and this is the mechanism that carries it. Internal only; never travels into client-facing material.
+**1. The do-not-use register.** Created empty at Step 1 as `active-<brand>-do-not-use-register.md` (a Google Doc in the brand's Drive folder; see "Where engagement files live" below), and given its first entries at Step 3a from the Agent's known limits. Every disqualified figure or claim goes in with the reason and the replacement. **Restate any register entry relevant to the step being handed off.** A finding recorded three steps ago does not constrain the current step unless it is carried forward, and this is the mechanism that carries it. Internal only; never travels into client-facing material.
 
 When a register entry is later overturned by the strategist, record the resolution and who made the call. Do not delete the entry — a corrected error should stay visible so it cannot silently return.
 
@@ -105,7 +105,16 @@ When a register entry is later overturned by the strategist, record the resoluti
 
 **3. Open flags.** Feasibility, compliance, timing, geo, budget, missing inputs. Anything raised and unresolved stays visible rather than being absorbed into the next step's assumptions.
 
-**Where working files live.** A Claude project has a size cap, so keep it for the files later steps read: the CONFIRMED lock file, the do-not-use register, the claim ledger and the current deliverables. Brand Mentality pull transcripts, Brand Profile snapshots and Agent prompt files go to the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive (create the subfolder if it's missing). Record each pull's findings in the CONFIRMED file or the register, with the Drive file named as the source. When an engagement closes, move its superseded drafts to the same subfolder.
+**Where engagement files live.** Never save an engagement file to the Claude project, even when one is attached. The project holds only the knowledge base and the shared reference and template files.
+
+- **Folder:** the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive (folder ID 1U-SknLBVVvIoFe8UVrw7Txur1EgqspJr). List it by parent ID to find files, and create it if it's missing.
+- **Files that get updated** (CONFIRMED lock file, do-not-use register, claim ledger, pull log): one Google Doc each. Create it from `text/plain` so the markdown stays as typed, then edit that same Doc with the Google Docs connector.
+- **Files written once** (Agent prompts, pull transcripts, Brand Profile snapshots, drafts): upload as `.md` files, with conversion to Google format turned off.
+- **Before working on a brand,** search its subfolder and read the CONFIRMED file and register there. If a living file exists only as an archived `.md`, create a Google Doc from it and edit the Doc from then on.
+- **After saving,** give the Drive link.
+- **If Drive or Google Docs isn't connected,** ask the strategist to connect it. Until then, deliver the files in the chat.
+
+Record each pull's findings in the CONFIRMED file or the register, with the Drive file named as the source. File final client decks and media plans where they go today.
 
 ## The 9 steps and their skills
 
@@ -131,7 +140,7 @@ Still nine. Step 3 has two halves because acquiring Brand Mentality data and int
 Turn a raw brief (pasted text, a forwarded email, or an attached document) into a confirmed intake before any building starts. Get the ask completely understood, surface every gap, and flag compliance risk up front, so nothing downstream is built on a misread brief. If the Culture Desk knowledge base is present, read `13_When_Asked_to_Build.md` › What to collect (the canonical checklist) and `09_Compliance.md` (regulated categories) first. They are the source of truth; the lists below are copied from them as of 17 November 2026, and where they differ, the knowledge base wins.
 
 1. **Read the whole brief first,** including any attached RFP document and the full email thread it came in (search Gmail by the subject when the strategist gives one), before extracting anything.
-2. **Research before you ask.** Fill what the sources state: the brief and thread, the brand's own website (the source of record for business facts), the project's earlier work on this brand, and a web search for anything publicly checkable (event dates, launches, sponsorship terms). Never guess a value. The brief's own framing is the premise the pitch is built on; research supports and sharpens it, and never reframes or corrects it.
+2. **Research before you ask.** Fill what the sources state: the brief and thread, the brand's own website (the source of record for business facts), earlier work on this brand in its Drive folder, and a web search for anything publicly checkable (event dates, launches, sponsorship terms). Never guess a value. The brief's own framing is the premise the pitch is built on; research supports and sharpens it, and never reframes or corrects it.
 3. **Ask only what you couldn't find or what is the strategist's call** (the Sightly budget slice, rates, scope, sign-offs). Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against. Record an informational note in the brief as a note; don't turn it into a question.
 4. **Flag a regulated category** at the top, before anything else proceeds (below).
 5. **Output the intake summary** and stop for the strategist to confirm.

@@ -39,7 +39,7 @@ These are the exact places the manual version goes wrong. Get these right and th
 
 ## Inputs the skill needs
 
-Find these in the brief, the email thread and the project first. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
+Find these in the brief, the email thread, the project knowledge base and the brand's Drive folder first. Ask only questions whose answer changes what you do next. Ask them one at a time, in the session's ask-question widget where there is one, with each option explained. Never ask for a due date or a schedule to plan against.
 
 - **Brand + what success looks like** — the campaign goal drives the payoff verb (tune-in vs. purchase vs. sign-ups vs. store visits). Anchor persona and board copy on the *right* action.
 - **Brief specifics** — budget, flight dates, **channels in scope**, geo, agency/DSP (e.g. PHD / DV360). Channels and budget together gate persona count.
@@ -84,7 +84,7 @@ For each persona or board, propose example contextually-curated channel/video li
 
 Produce two things in the outputs folder:
 
-1. **`<client>-audience-architecture.md`** — the reusable brief: personas (full structure), boards (with seeded moments), SmartList samples, and Target/Monitor/Block conditions. This is what feeds the deck build and the proposal email.
+1. **`<client>-audience-architecture.md`** — the reusable brief: personas (full structure), boards (with seeded moments), SmartList samples, and Target/Monitor/Block conditions. This is what feeds the deck build and the proposal email. Upload a copy to the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive, never to the Claude project.
 
 2. **`<client>-audience-slide-blocks.md`** — slide-ready copy blocks. Match the source deck's slide set. Common blocks, drawn from the standard Sightly proposal arc:
    - **Cover / overview** — intro callout + two bullets (Contextual Segment Build; channel activation scoped to the brief) + metadata panel (flight dates, budget, targeting, geo, DSP, goal).

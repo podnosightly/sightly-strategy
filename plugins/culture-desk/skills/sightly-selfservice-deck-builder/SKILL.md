@@ -71,7 +71,7 @@ The one failure this prevents: a clean visual idea quietly overriding what the d
 
 **Before proposing any slide concept:**
 
-1. Open the confirmed Insights-to-Action lock file for this client (`<brand>_insights_to_action_CONFIRMED.md`, kept by `sightly-insights-to-action` from Phase 1 and complete at Phase 3; look in the project first). If it does not exist, stop and get it written first. Build from the file. Memory drifts; the file does not.
+1. Open the confirmed Insights-to-Action lock file for this client (`<brand>_insights_to_action_CONFIRMED.md`, kept by `sightly-insights-to-action` from Phase 1 and complete at Phase 3; look first in the brand's subfolder of Strategy Team / Culture Desk / Project Archive in Google Drive). If it does not exist, stop and get it written first. Build from the file. Memory drifts; the file does not.
 2. Restate, one line each, the load-bearing structure the deck must honor: the positioning tension, the exact cluster/persona count with each one's name and motivation, the priority moments, and the chosen argument. This restatement opens the anchor inventory below; show both to the strategist together, before any concept, at the one stop in "Plan the narrative".
 3. Test the concept against that restatement. The concept must express the full structure. If the concept only works by changing the count, or by collapsing, merging, or renaming clusters or personas, that is a strategy change. Stop and flag it; do not ship it.
 

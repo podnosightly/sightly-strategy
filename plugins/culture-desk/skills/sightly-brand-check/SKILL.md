@@ -70,7 +70,7 @@ Load the relevant references and check against them. Cite the specific rule for 
   VuePlanner, CreatorIQ, Tubular Labs, Wizdeo, Sprinklr and other ad-tech, suitability, contextual, measurement or social intelligence vendors); IAS and DoubleVerify may be named as third-party verification integrations, never as competitors; the advertiser's category competitors are
   named whenever the work calls for it; no white-label partner names; no GARM references.
 - Proof points: every stat traces to a citable proof point in the reference and has been checked
-  against the project's do-not-use list, and the same claim uses the same number everywhere in the
+  against the brand's do-not-use list (in its Drive folder), and the same claim uses the same number everywhere in the
   asset (watch for a claim stated with different figures). Named events, openings and launches carry
   a date and a source the client could find.
 
