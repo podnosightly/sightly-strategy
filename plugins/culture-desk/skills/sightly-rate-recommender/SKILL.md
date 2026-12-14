@@ -5,7 +5,8 @@ description: >-
   confirmed, strategist-owned rates before a media plan is built. Pulls billing rates and history from
   the closest past plans (same agency, deal, formats, vertical, budget size), then walks tactic by
   tactic through every rate-library cut (overall, agency, category, geo) with median, range and sample
-  size so the strategist decides each rate. Covers Steps 2 and 7 of the RFP workflow. Use for "find a
+  size so the strategist decides each rate. Covers Steps 2 and 7 of the RFP workflow, including the
+  internal pricing doc built after the media plan. Use for "build the pricing doc", "find a
   comparable plan", "what have we charged for this before", "any similar RFPs we've done", "comparable
   plan retrieval", "help me price this RFP", "set rates for this brief", "what's our benchmark CPM for
   TikTok", "is $28 a reasonable CPM here". Feeds sightly-media-plan-builder. Not for updating the
@@ -22,6 +23,8 @@ Sightly maintains a rate library — historical CPM/CPV/CPC/CPCV rates pulled fr
 This skill fills that gap. It is a decision partner, not an autopilot. It lays the historical evidence in front of the strategist — for each tactic, every relevant benchmark cut with its sample size — and lets the strategist decide. The output is a confirmed rate card that becomes the strategist-confirmed rates the media plan builder consumes. The rate hierarchy stays intact, because by the time the builder runs, nothing is assumed — every rate was confirmed by a human against real data.
 
 It also finds the closest past Sightly plans to a new brief and pulls what they tell the new work: the rates Sightly has billed for the same tactics, and the history worth citing. That is Step 2 of the RFP workflow (comparable plan retrieval), and those rates sit next to the library cuts when the strategist decides each rate at Step 7. Comparable plans inform pricing and historical framing only. Deck structure comes from elsewhere (the RFP's required sections, the strategist's example deck or the deck builder's layout).
+
+After the media plan exists, the skill also builds the internal pricing doc: what each plan line costs Sightly on the platform, and the margin that leaves (Step 6).
 
 The evidence here is Sightly's own historical deal data, so this is legitimate internal decision support. But the raw benchmark numbers are internal. Never let a distribution, a range, or a sample count land in a client-facing document — only the single confirmed rate belongs in a plan.
 
@@ -135,6 +138,48 @@ With the rate card confirmed, offer to hand off:
 
 Do not auto-invoke the builder — the strategist owns when the plan gets built, and the builder needs inputs this skill doesn't collect (budget, personas, allocation). If they say go, pass the confirmed rates through as the CPU for each matching NETWORK/PLACEMENT line so the builder never has to assume a rate.
 
+### Step 6 — Build the pricing doc (runs after the media plan exists)
+
+The pricing doc shows what each plan line costs Sightly on the platform and the margin that leaves. It is internal. Run it as the last step of orchestrator Step 7, after the strategist has confirmed the media plan and the plan is in the campaign's `2. Proposal` folder. If the plan isn't there, stop and say so.
+
+Requires the Google Drive and Google Sheets connectors. If either isn't connected, ask the strategist to connect it.
+
+**Inputs.** The media plan in `2. Proposal`; its line ID table from the builder's summary file (`<client>-media-plan-v<N>-summary.md`, in the brand's Project Archive subfolder); the deal's rate card; delivered data from comparable campaigns; and the deal's margin basis. If the plan has no line ID table, create one with the builder's rules (`sightly-media-plan-builder` › Line IDs) before building the sheet. Never add anything to the client file.
+
+**Baseline platform cost.** Take each line's cost from one of these two places, in this order:
+
+1. **The deal's rate card,** where it states platform cost.
+2. **Delivered platform cost from a comparable campaign:** TargetView net cost, or billed × (1 − Reporting Margin) from the billing lines. Divide by delivered units to get the cost in the line's rate type. Record the campaign and its date range.
+
+Use nothing else. The rate library (its `net_rate` column included), prior plans, external benchmarks and this plan's own billing rates are not cost sources. The cost must match the line's platform, format, rate type and currency. Reporting Margin in source 2 is recorded on a delivered billing line; a planned or assumed margin never produces a cost.
+
+**Lines without a sourced cost.** Leave the cost cell blank and write `Unconfirmed: <reason>` in the cost source cell. Never back-fill it, never copy a billing rate into the cost column, and never work a cost backwards from a margin.
+
+**Planned margin.** Set it from the deal's margin basis: what the rate card, IO, brief or agency arrangement states for this deal (`06_Media_Planning_Principles.md` › Agency deals: MX, Active and Agyle). There is no flat default. Record where the basis came from. Where an agency discount applies, margins stack: enter the discount in its own column, and check it for each tactic. If the basis isn't stated, leave planned margin blank, mark it `Unconfirmed: margin basis not stated` and ask the strategist.
+
+**UK plans: open conflict.** The builder's UK rule (`sightly-media-plan-builder` › UK plans) fixes the margin and derives Sightly net from GROSS CPU. This step takes cost from a sourced place and planned margin from the deal's basis. The strategy team has not decided which governs, so don't settle it here. Don't enter the builder's derived net as a platform cost, and don't change the plan's NET CPU or GROSS CPU. Tell the strategist the two rules conflict, ask which of NET CPU or GROSS CPU the deal bills at and which planned margin applies, and leave planned margin `Unconfirmed: UK margin rule undecided` until they answer.
+
+**Build the sheet.** Create a Google Sheet named `INTERNAL - <Brand> <Campaign> Pricing` in the campaign's `1. Prep ▸ INTERNAL` folder. If the campaign already has an internal working-docs folder under `1. Prep`, use it; otherwise create `INTERNAL`. Keep one pricing sheet per campaign: if it exists, update it and match rows by line ID.
+
+One row per plan line (leave out the plan's `TOTAL` row), with these columns:
+
+```
+LINE ID, NETWORK, PLACEMENT, TARGET, GEO OR PHASE, START DATE, END DATE, RATE TYPE, CURRENCY, BILLING RATE, BUDGET, AGENCY DISCOUNT, PLATFORM COST, COST SOURCE, LINE COST, PLANNED MARGIN, MARGIN BASIS, MARGIN AT SOURCED COST, GAP TO PLANNED
+```
+
+- **BILLING RATE** is the plan's CPU.
+- **AGENCY DISCOUNT** is the share taken off that rate by the agency arrangement, and 0 where none applies. If you can't tell whether the plan's rate is grossed up for it, ask.
+- **LINE COST** is a formula: `BUDGET × PLATFORM COST / BILLING RATE`. On a Flat line, PLATFORM COST is the line's total cost and LINE COST equals it.
+- **MARGIN AT SOURCED COST** is a formula: `1 − LINE COST / (BUDGET × (1 − AGENCY DISCOUNT))`.
+- **GAP TO PLANNED** is a formula: `MARGIN AT SOURCED COST − PLANNED MARGIN`.
+- A formula cell stays blank while any input it needs is blank.
+
+**Top of the sheet.** Show coverage first: how many lines have a sourced cost out of all lines, and the share of budget they carry. Show the campaign-level margin (`1 − sum of LINE COST / sum of BUDGET × (1 − AGENCY DISCOUNT)`) only when every line has a sourced cost. Otherwise write `Not shown: <n> lines unconfirmed`.
+
+**It stays internal.** Never link the sheet from `2. Proposal` or any client-facing file, and never copy a platform cost or margin into the plan, deck or email.
+
+Finish by giving the strategist the link, the coverage, each unconfirmed line with its reason, and any open conflict.
+
 ## Sourcing and anti-fabrication discipline
 
 Every number this skill shows must trace to the rate library or to a comparable plan found at Step 1 (named and dated). If a tactic has no coverage in any cut, say so plainly — "no library history for Reddit conversation ads; this rate will be your judgment call" — and never paper over the gap with an invented figure or an external "industry standard." If the strategist wants a comparison benchmark from outside the library, that's a separate research task, and any external number must be framed as an external benchmark, not a Sightly deal rate. **Other internal benchmark source:** Plan › Benchmarking (Sightly OS) can be cited as an internal benchmark. TikTok country cuts there reflect the targeted country, which can differ from where delivery landed; check the single-brand flag before quoting a country; the Programmatic clearing-price tab is internal only.
@@ -146,4 +191,4 @@ Every number this skill shows must trace to the rate library or to a comparable 
 - It does not put benchmark distributions, ranges, or sample counts into client-facing materials — only the single confirmed rate travels downstream.
 - It does not build the new audience, strategy or deck, and it does not set a deck's structure or arc.
 - It does not put another client's name, data or results into client-facing work, and it does not fabricate a past campaign when no real match exists.
-- It does not net down a budget. Margin appears only when converting a net or agency-discounted rate to billing, using the deal's formula.
+- It does not net down a budget. Margin appears only when converting a net or agency-discounted rate to billing, using the deal's formula, and in the internal pricing doc (Step 6).
