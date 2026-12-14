@@ -157,7 +157,7 @@ Use nothing else. The rate library (its `net_rate` column included), prior plans
 
 **Planned margin.** Set it from the deal's margin basis: what the rate card, IO, brief or agency arrangement states for this deal (`06_Media_Planning_Principles.md` › Agency deals: MX, Active and Agyle). There is no flat default. Record where the basis came from. Where an agency discount applies, margins stack: enter the discount in its own column, and check it for each tactic. If the basis isn't stated, leave planned margin blank, mark it `Unconfirmed: margin basis not stated` and ask the strategist.
 
-**UK plans: open conflict.** The builder's UK rule (`sightly-media-plan-builder` › UK plans) fixes the margin and derives Sightly net from GROSS CPU. This step takes cost from a sourced place and planned margin from the deal's basis. The strategy team has not decided which governs, so don't settle it here. Don't enter the builder's derived net as a platform cost, and don't change the plan's NET CPU or GROSS CPU. Tell the strategist the two rules conflict, ask which of NET CPU or GROSS CPU the deal bills at and which planned margin applies, and leave planned margin `Unconfirmed: UK margin rule undecided` until they answer.
+**UK plans.** The margin basis is the builder's UK rule (`sightly-media-plan-builder` › UK plans). Ask which of NET CPU or GROSS CPU the deal bills at, and put that one in BILLING RATE. Set PLANNED MARGIN with a formula, `1 − Sightly net / BILLING RATE`, taking Sightly net from GROSS CPU as the UK rule defines it, and record `UK plan rule` as the basis. Don't also enter the gap between NET CPU and GROSS CPU as an agency discount. That Sightly net sets the planned margin only: PLATFORM COST still comes from the rate card or billing lines.
 
 **Build the sheet.** Create a Google Sheet named `INTERNAL - <Brand> <Campaign> Pricing` in the campaign's `1. Prep ▸ INTERNAL` folder. If the campaign already has an internal working-docs folder under `1. Prep`, use it; otherwise create `INTERNAL`. Keep one pricing sheet per campaign: if it exists, update it and match rows by line ID.
 
@@ -167,7 +167,7 @@ One row per plan line (leave out the plan's `TOTAL` row), with these columns:
 LINE ID, NETWORK, PLACEMENT, TARGET, GEO OR PHASE, START DATE, END DATE, RATE TYPE, CURRENCY, BILLING RATE, BUDGET, AGENCY DISCOUNT, PLATFORM COST, COST SOURCE, LINE COST, PLANNED MARGIN, MARGIN BASIS, MARGIN AT SOURCED COST, GAP TO PLANNED
 ```
 
-- **BILLING RATE** is the plan's CPU.
+- **BILLING RATE** is the plan's CPU (on UK plans, the one the deal bills at).
 - **AGENCY DISCOUNT** is the share taken off that rate by the agency arrangement, and 0 where none applies. If you can't tell whether the plan's rate is grossed up for it, ask.
 - **LINE COST** is a formula: `BUDGET × PLATFORM COST / BILLING RATE`. On a Flat line, PLATFORM COST is the line's total cost and LINE COST equals it.
 - **MARGIN AT SOURCED COST** is a formula: `1 − LINE COST / (BUDGET × (1 − AGENCY DISCOUNT))`.
